@@ -1,11 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LSHM">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LemonCat">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f5f5f5"/>
-      <stop offset="1" stop-color="#ddd"/>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8e08e"/>
+      <stop offset="1" stop-color="#e8b93f"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#30343b"/>
+      <stop offset="1" stop-color="#17191d"/>
     </linearGradient>
   </defs>
-  <circle cx="256" cy="256" r="256" fill="url(#bg)"/>
-  <path d="M184 136v240h160" fill="none" stroke="#222" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="360" cy="196" r="26" fill="#666"/>
+  <rect width="512" height="512" rx="0" fill="#f4f4f1"/>
+  <circle cx="256" cy="256" r="238" fill="url(#skin)"/>
+  <path d="M146 168c22-28 71-45 110-45s88 17 110 45c20 26 30 62 30 100v84c0 83-63 138-140 138s-140-55-140-138v-84c0-38 10-74 30-100z" fill="url(#fur)"/>
+  <path d="M156 188c4-37 15-67 31-90l44 49c-27 12-48 24-75 41z" fill="#24272d"/>
+  <path d="M356 188c-4-37-15-67-31-90l-44 49c27 12 48 24 75 41z" fill="#24272d"/>
+  <path d="M176 201c20-21 49-32 80-32s60 11 80 32c-20 27-46 39-80 39s-60-12-80-39z" fill="#3c4149" opacity=".55"/>
+  <ellipse cx="207" cy="281" rx="18" ry="23" fill="#f8dd7e"/>
+  <ellipse cx="305" cy="281" rx="18" ry="23" fill="#f8dd7e"/>
+  <ellipse cx="207" cy="281" rx="7" ry="17" fill="#1b1c1f"/>
+  <ellipse cx="305" cy="281" rx="7" ry="17" fill="#1b1c1f"/>
+  <circle cx="199" cy="271" r="4" fill="#fff" opacity=".9"/>
+  <circle cx="297" cy="271" r="4" fill="#fff" opacity=".9"/>
+  <path d="M256 315l-10 9c-4 4-2 10 4 11h12c6-1 8-7 4-11z" fill="#e8b93f"/>
+  <path d="M241 339c4 9 10 14 15 14s11-5 15-14" fill="none" stroke="#f8dd7e" stroke-width="7" stroke-linecap="round"/>
+  <path d="M201 328l-64-10M205 344l-67 9M311 328l64-10M307 344l67 9" fill="none" stroke="#f8dd7e" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  <path d="M292 128c4-27 22-48 46-49-1 23-15 44-39 52z" fill="#6aa84f"/>
+  <path d="M300 128c2-20 13-36 30-41" fill="none" stroke="#9bd26d" stroke-width="3" stroke-linecap="round"/>
 </svg>

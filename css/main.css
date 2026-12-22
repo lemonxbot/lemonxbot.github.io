@@ -1803,7 +1803,7 @@ pre .javascript .function {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #ff96cb;
+  background: #2aff06;
 }
 .links-of-blogroll {
   font-size: 13px;
@@ -2641,46 +2641,4 @@ embed {
 }
 .links-of-blogroll-inline .links-of-blogroll-item {
   display: inline-block;
-}
-.post-button .btn {
-  background: transparent;
-  border: none;
-  color: #555;
-  cursor: pointer;
-  font-size: 0;
-  padding: 0;
-  transition: color 0.2s ease-in-out;
-}
-.post-button .btn::before {
-  content: '\9605\8BFB\5168\6587';
-  font-size: 14px;
-}
-.post-button .btn::after {
-  content: '\2192';
-  display: inline-block;
-  font-size: 14px;
-  margin-left: 6px;
-  opacity: 0;
-  -webkit-transform: translateX(-4px);
-  -moz-transform: translateX(-4px);
-  -ms-transform: translateX(-4px);
-  -o-transform: translateX(-4px);
-  transform: translateX(-4px);
-  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
-}
-.post-button .btn:hover {
-  background: transparent;
-  border: none;
-  color: #222;
-}
-.post-button .btn:hover::after {
-  opacity: 1;
-  -webkit-transform: translateX(0);
-  -moz-transform: translateX(0);
-  -ms-transform: translateX(0);
-  -o-transform: translateX(0);
-  transform: translateX(0);
-}
-.footer .copyright {
-  display: none;
 }
