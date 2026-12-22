@@ -1,5 +1,5 @@
-https://lemonxbot.github.io/2026/12/22/hello-world/
 https://lemonxbot.github.io/2026/12/22/%E5%9B%A0%E6%9E%9C%E6%8E%A8%E6%96%AD/
+https://lemonxbot.github.io/2026/12/22/hello-world/
 https://lemonxbot.github.io/about/index.html
 https://lemonxbot.github.io/tags/index.html
 https://lemonxbot.github.io/categories/index.html
@@ -11,3 +11,4 @@ https://lemonxbot.github.io/tags/Markdown/
 https://lemonxbot.github.io/tags/%E5%86%99%E4%BD%9C/
 https://lemonxbot.github.io/categories/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/
 https://lemonxbot.github.io/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/
+https://lemonxbot.github.io/categories/%E5%9B%A0%E6%9E%9C%E6%8E%A8%E6%96%AD/
