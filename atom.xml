@@ -45,4 +45,21 @@
     <title>你好，世界</title>
     <updated>2026-12-22T06:15:21.744Z</updated>
   </entry>
+  <entry>
+    <author>
+      <name>LSHM</name>
+    </author>
+    <category term="博客搭建" scheme="https://lemonxbot.github.io/categories/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/"/>
+    <category term="随笔" scheme="https://lemonxbot.github.io/tags/%E9%9A%8F%E7%AC%94/"/>
+    <category term="Hexo" scheme="https://lemonxbot.github.io/tags/Hexo/"/>
+    <content>
+      <![CDATA[<p>欢迎来到我的博客。</p><span id="more"></span><h2 id="为什么要有一个自己的博客"><a href="#为什么要有一个自己的博客" class="headerlink" title="为什么要有一个自己的博客"></a>为什么要有一个自己的博客</h2><p>信息流刷得越多，越容易忘记自己真正想过什么、学过什么。一个属于自己的博客，可以：</p><ul><li>把零散的知识整理成可以反复翻阅的笔记；</li><li>把解决问题的过程记录下来，日后少走弯路；</li><li>在一个安静的角落里，慢慢积累自己的表达。</li></ul><h2 id="这个站点是怎么搭起来的"><a href="#这个站点是怎么搭起来的" class="headerlink" title="这个站点是怎么搭起来的"></a>这个站点是怎么搭起来的</h2><ul><li><strong>框架</strong>：<a href="https://hexo.io/zh-cn/">Hexo</a> —— 简洁、快速，Markdown 写作体验很好；</li><li><strong>主题</strong>：<a href="https://theme-next.js.org/">NexT</a>（Muse 方案）—— 经典、克制，白底浅灰的清爽风格；</li><li><strong>搜索</strong>：NexT 本地搜索，数据由 <code>hexo-generator-searchdb</code> 生成；</li><li><strong>订阅</strong>：自动生成 Atom 订阅源 <code>atom.xml</code>。</li></ul><h2 id="接下来想写什么"><a href="#接下来想写什么" class="headerlink" title="接下来想写什么"></a>接下来想写什么</h2><p>这里会慢慢出现技术笔记、读书摘录和一些日常思考。文章不会很多，但希望每一篇都是认真写下的。</p><h2 id="一起开始"><a href="#一起开始" class="headerlink" title="一起开始"></a>一起开始</h2><p>如果你想快速了解这个博客的写作方式，可以看看旁边的《Markdown 写作示例》。</p><p>祝你阅读愉快。</p>]]>
+    </content>
+    <id>https://lemonxbot.github.io/2026/12/22/%E5%9B%A0%E6%9E%9C%E6%8E%A8%E6%96%AD/</id>
+    <link href="https://lemonxbot.github.io/2026/12/22/%E5%9B%A0%E6%9E%9C%E6%8E%A8%E6%96%AD/"/>
+    <published>2026-12-22T02:00:00.000Z</published>
+    <summary>博客的第一篇文章，记录这个站点的诞生，也聊聊接下来想在这里写些什么。</summary>
+    <title>你好，世界</title>
+    <updated>2026-12-22T06:15:21.744Z</updated>
+  </entry>
 </feed>
