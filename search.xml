@@ -87,7 +87,7 @@ GitHub Pages 重新构建后，首页、文章页、归档、分类、标签、�
 
 代码块function greet(name) &#123;  console.log(`你好，$&#123;name&#125;！`);&#125;greet(&#x27;世界&#x27;);
 
-# 新建文章npm run new# 本地预览npm run server
+# 新建文章（也可以双击项目根目录的“新建文章.cmd”）npm run new# 手动立即发布（通常不需要，保存后会自动发布）npm run publish
 
 表格
 
