@@ -62,8 +62,6 @@ code
 插入本地图片时，把图片放到 source/images/ 目录，然后这样引用：
 ![图片说明](/images/example.png)
 
-分割线
-以上就是最常用的 Markdown 语法，开始写作吧。
 ]]></content>
       <categories>
         <category>博客搭建</category>
