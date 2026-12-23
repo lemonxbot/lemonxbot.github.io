@@ -4,9 +4,7 @@ https://lemonxbot.github.io/2026/12/22/Markdown-%E5%86%99%E4%BD%9C%E7%A4%BA%E4%B
 https://lemonxbot.github.io/2026/12/23/%E4%BD%A0%E5%A5%BD%EF%BC%8C%E4%B8%96%E7%95%8C/
 https://lemonxbot.github.io/about/index.html
 https://lemonxbot.github.io/categories/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/
-https://lemonxbot.github.io/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/
 https://lemonxbot.github.io/categories/index.html
-https://lemonxbot.github.io/tags/%E5%86%99%E4%BD%9C/
 https://lemonxbot.github.io/tags/%E8%87%AA%E5%8A%A8%E5%8C%96/
 https://lemonxbot.github.io/tags/GitHub-Pages/
 https://lemonxbot.github.io/tags/Hexo/
