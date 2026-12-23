@@ -11,7 +11,7 @@
   <rights>All rights reserved 2026, LemonCat</rights>
   <subtitle>LemonCat</subtitle>
   <title>LemonCat's Blog</title>
-  <updated>2026-12-23T12:29:12.148Z</updated>
+  <updated>2026-12-23T13:02:10.108Z</updated>
   <entry>
     <author>
       <name>LemonCat</name>
@@ -20,16 +20,16 @@
     <category term="Hexo" scheme="https://lemonxbot.github.io/tags/Hexo/"/>
     <category term="NexT" scheme="https://lemonxbot.github.io/tags/NexT/"/>
     <content>
-      <![CDATA[<p>去年3月的时候，一直想着搭建一个自己的博客网站，在B站和网上找了相关的视频和教程，一步步跟着操作，但是总会在一些步骤上卡住很长时<br>间，慢慢也就放弃了这件事。近些天因为工作上的事情较少，过去的这个愿望不经意之间露头，便顺着之前自己收藏的一篇文章找到了最初惊艳我的那个博客网站，欣赏着熟悉的界面，心中只剩下一个念头：赶紧开干！</p><p>大撒大撒</p>]]>
+      <![CDATA[<h2 id="心路历程"><a href="#心路历程" class="headerlink" title="心路历程"></a>心路历程</h2><p>去年3月的时候，一直想着搭建一个自己的博客网站，在B站和网上找了相关的视频和教程，一步步跟着操作，但是总会在一些步骤上卡住很长时<br>间得不到解决，慢慢也就放弃了这件事。近些天因为工作上的事情较少，过去的这个愿望不经意之间露头，便顺着之前自己收藏的一篇文章找到了最初惊艳我的那个博客网站，欣赏着熟悉的界面，心中只剩下一个念头：赶紧开干！</p><p>一开始的想法还停留在过去的老路，进展也还是不顺利。后来转念一想，怎么把日常使用频率较高的 DeepSeek Harness 这个帮手都忘了？思路一下子清晰不少。前期准备、提示词编写、功能附加等步骤有条不紊地执行下来，一个博客网站就搭建好了，心中无比畅快，故将重要内容记录如下，待日后供有需之人使用，同时也给自己的生活留下重要一笔——个人博客的第一篇文章</p><h2 id="前期准备"><a href="#前期准备" class="headerlink" title="前期准备"></a>前期准备</h2><h3 id="1-GitHub-注册与创建仓库"><a href="#1-GitHub-注册与创建仓库" class="headerlink" title="1. GitHub 注册与创建仓库"></a>1. GitHub 注册与创建仓库</h3><ul><li>GitHub 官网网址：<a href="https://github.com/">https://github.com/</a></li><li>注册完成后，点击右上角的+按钮，选择 New repository，创建一个仓库<ul><li>仓库格式必须为：&lt;用户名&gt;.github.io</li><li>勾选 Initialize this repository with a README 初始化一个 README.md 文件</li><li>点击 Creat repository 进行创建</li></ul></li></ul><h3 id="2-Node-与-Git-安装"><a href="#2-Node-与-Git-安装" class="headerlink" title="2. Node 与 Git 安装"></a>2. Node 与 Git 安装</h3><ul><li>Node 下载网址：<a href="https://nodejs.org/en/download/">https://nodejs.org/en/download/</a></li><li>Git 下载网址：<a href="https://git-scm.com/downloads/">https://git-scm.com/downloads/</a></li></ul>]]>
     </content>
     <id>https://lemonxbot.github.io/2026/12/23/%E4%BD%A0%E5%A5%BD%EF%BC%8C%E4%B8%96%E7%95%8C/</id>
     <link href="https://lemonxbot.github.io/2026/12/23/%E4%BD%A0%E5%A5%BD%EF%BC%8C%E4%B8%96%E7%95%8C/"/>
     <published>2026-12-23T12:15:00.000Z</published>
     <summary>
-      <![CDATA[<p>去年3月的时候，一直想着搭建一个自己的博客网站，在B站和网上找了相关的视频和教程，一步步跟着操作，但是总会在一些步骤上卡住很长时<br>间，慢慢也就放弃了这件事。近些天因为工作上的事情较少，过去的这个愿望不经意之间露头，便顺着之前自己收藏的一篇文章找到了最初惊艳我的那个博客]]>
+      <![CDATA[<h2 id="心路历程"><a href="#心路历程" class="headerlink"]]>
     </summary>
     <title>个人博客网站搭建极简教程</title>
-    <updated>2026-12-23T12:29:12.148Z</updated>
+    <updated>2026-12-23T13:02:10.108Z</updated>
   </entry>
   <entry>
     <author>
