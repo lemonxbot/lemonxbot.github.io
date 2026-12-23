@@ -11,7 +11,27 @@
   <rights>All rights reserved 2026, LemonCat</rights>
   <subtitle>LemonCat</subtitle>
   <title>LemonCat's Blog</title>
-  <updated>2026-12-22T11:36:30.389Z</updated>
+  <updated>2026-12-23T12:19:22.180Z</updated>
+  <entry>
+    <author>
+      <name>LemonCat</name>
+    </author>
+    <category term="博客搭建" scheme="https://lemonxbot.github.io/categories/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/"/>
+    <category term="Hexo" scheme="https://lemonxbot.github.io/tags/Hexo/"/>
+    <category term="NexT" scheme="https://lemonxbot.github.io/tags/NexT/"/>
+    <category term="Muse" scheme="https://lemonxbot.github.io/tags/Muse/"/>
+    <content>
+      <![CDATA[<p>去年3月的时候，一直想着搭建一个自己的博客网站，在B网上找了很多相关的视频和教程，一步步跟着操作，但是总会在一些步骤上卡住</p>]]>
+    </content>
+    <id>https://lemonxbot.github.io/2026/12/23/%E4%BD%A0%E5%A5%BD%EF%BC%8C%E4%B8%96%E7%95%8C/</id>
+    <link href="https://lemonxbot.github.io/2026/12/23/%E4%BD%A0%E5%A5%BD%EF%BC%8C%E4%B8%96%E7%95%8C/"/>
+    <published>2026-12-23T12:15:00.000Z</published>
+    <summary>
+      <![CDATA[<p>去年3月的时候，一直想着搭建一个自己的博客网站，在B网上找了很多相关的视频和教程，一步步跟着操作，但是总会在一些步骤上卡住</p>]]>
+    </summary>
+    <title>你好，世界</title>
+    <updated>2026-12-23T12:19:22.180Z</updated>
+  </entry>
   <entry>
     <author>
       <name>LemonCat</name>
@@ -52,27 +72,5 @@
     </summary>
     <title>Markdown 写作示例</title>
     <updated>2026-12-22T11:23:50.415Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>LemonCat</name>
-    </author>
-    <category term="博客搭建" scheme="https://lemonxbot.github.io/categories/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/"/>
-    <category term="Hexo" scheme="https://lemonxbot.github.io/tags/Hexo/"/>
-    <category term="NexT" scheme="https://lemonxbot.github.io/tags/NexT/"/>
-    <category term="Muse" scheme="https://lemonxbot.github.io/tags/Muse/"/>
-    <content>
-      <![CDATA[<p>欢迎来到我的博客。</p><p>信息流的时代，拥有一个属于自己的写作角落仍然是一件很好的事。这里没有推荐算法，也没有字数限制，只有我读过的东西、做过的事情和想明白的问题。</p><p>这个站点使用 <strong>Hexo</strong> 生成，采用 <strong>NexT 5.1.2</strong> 的 <strong>Muse</strong> 方案。页面保持简洁的白色背景、深灰正文、黑色链接下划线，以及熟悉的中文排版。</p><h2 id="为什么是博客"><a href="#为什么是博客" class="headerlink" title="为什么是博客"></a>为什么是博客</h2><ul><li>把零散的知识整理成可以被检索的文字；</li><li>把解决问题的过程记录下来，日后少走弯路；</li><li>在一个安静的角落里，保存自己的表达。</li></ul><h2 id="接下来写什么"><a href="#接下来写什么" class="headerlink" title="接下来写什么"></a>接下来写什么</h2><p>这里会主要出现技术笔记、阅读摘录和一些日常思考。文章不会很多，但希望每一篇都是认真写下的。</p><p>谢谢你来看。</p>]]>
-    </content>
-    <id>https://lemonxbot.github.io/2026/12/20/%E4%BD%A0%E5%A5%BD%EF%BC%8C%E4%B8%96%E7%95%8C/</id>
-    <link href="https://lemonxbot.github.io/2026/12/20/%E4%BD%A0%E5%A5%BD%EF%BC%8C%E4%B8%96%E7%95%8C/"/>
-    <published>2026-12-20T01:30:00.000Z</published>
-    <summary>
-      <![CDATA[<p>欢迎来到我的博客。</p>
-<p>信息流的时代，拥有一个属于自己的写作角落仍然是一件很好的事。这里没有推荐算法，也没有字数限制，只有我读过的东西、做过的事情和想明白的问题。</p>
-<p>这个站点使用 <strong>Hexo</strong> 生成，采用]]>
-    </summary>
-    <title>你好，世界</title>
-    <updated>2026-12-22T11:12:16.389Z</updated>
   </entry>
 </feed>
