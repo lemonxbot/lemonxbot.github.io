@@ -11,45 +11,7 @@
   <rights>All rights reserved 2026, LemonCat</rights>
   <subtitle>LemonCat</subtitle>
   <title>LemonCat's Blog</title>
-  <updated>2026-12-25T15:22:15.136Z</updated>
-  <entry>
-    <author>
-      <name>LemonCat</name>
-    </author>
-    <category term="随笔浅谈" scheme="https://lemonxbot.github.io/categories/%E9%9A%8F%E7%AC%94%E6%B5%85%E8%B0%88/"/>
-    <category term="特征贡献度" scheme="https://lemonxbot.github.io/tags/%E7%89%B9%E5%BE%81%E8%B4%A1%E7%8C%AE%E5%BA%A6/"/>
-    <category term="模型解释" scheme="https://lemonxbot.github.io/tags/%E6%A8%A1%E5%9E%8B%E8%A7%A3%E9%87%8A/"/>
-    <content>
-      <![CDATA[<h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 $$ Shapley $$ 值：这本来是博弈论中一种解决利益在不同参与者中分配问题的方法，后来被用于机器学习模型的可解释性上（模型输出 &#x3D; 利益，不同输入特征 &#x3D; 不同参与者）</p><h2 id="计算公式化简"><a href="#计算公式化简" class="headerlink" title="计算公式化简"></a>计算公式化简</h2><p>$$ Shapley $$ 值的计算公式：<br>$$<br>\phi_i(v) &#x3D; \sum_{S \subseteq N \setminus {i}} \frac{|S|!,(|N| - 1 - |S|)!}{|N|!},\bigl(v(S \cup {i}) - v(S)\bigr)<br>$$<br>老实说，我第一次看到时完全不知道这个公式是什么意思，所以试着先把公式化简了一下</p><p>先提取出 $$\frac{1}{|N|}$$：<br>$$<br>\phi_i(v) &#x3D; \frac{1}{|N|}\sum_{S \subseteq N \setminus {i}}<br>\frac{|S|!,\bigl(|N| - 1 - |S|\bigr)!}{(|N| - 1)!}<br>\bigl(v(S \cup {i}) - v(S)\bigr)<br>$$<br>下一步化简使用了组合数公式：<br>$$<br>C_n^m&#x3D;\frac{n!}{m!,(n-m)!}<br>$$<br>取一下倒数：<br>$$<br>\left(C_n^m\right)^{-1}&#x3D;\frac{1}{C_n^m}&#x3D;\frac{m!,(n-m)!}{n!}<br>$$<br>令 $$ n $$ &#x3D; $$ |N| - 1 $$，$$ m $$ &#x3D; $$ |S|$$，代入：<br>$$<br>\left(C_{|N|-1}^{|S|}\right)^{-1}&#x3D;\frac{1}{C_{|N|-1}^{|S|}} &#x3D; \frac{|S|!,(|N|-1-|S|)!}{(|N|-1)!}<br>$$<br>最终公式：<br>$$<br>\phi_i(v)&#x3D;\frac{1}{|N|}\sum_{S\subseteq N\setminus{i}}<br>\frac{1}{C_{|N|-1}^{|S|}}<br>\bigl(v(S\cup{i})-v(S)\bigr)<br>$$</p><h2 id="场景引入"><a href="#场景引入" class="headerlink" title="场景引入"></a>场景引入</h2><p>是不是还是觉得挺抽象？没事，接下来我会用一个场景和一些数据进行具体说明，不过需要先把化简后的公式拆分成 3 部分以便后续理解：<br>$$<br>\phi_i(v)&#x3D;<br>\textcolor{#90EE90}{\underbrace{\vphantom{\frac{1}{C_{|N|-1}^{|S|}}}\frac{1}{|N|}}<em>{\text{Part3}}}<br>\sum</em>{S\subseteq N\setminus{i}}<br>\textcolor{#FFB6C1}{\underbrace{\vphantom{\frac{1}{C_{|N|-1}^{|S|}}}\frac{1}{C_{|N|-1}^{|S|}}}<em>{\text{Part2}}}<br>\textcolor{#87CEFA}{\underbrace{\vphantom{\frac{1}{C</em>{|N|-1}^{|S|}}}\bigl(v(S\cup{i})-v(S)\bigr)}_{\text{Part1}}}<br>$$</p><p>现在有一个场景：<br>一家生产砖块的工厂，生产团队由 $$ A $$、$$ B $$、$$ C $$ 三个人组成，每周需要生产 500 块砖。需要弄清每个人对每周生产的 500 块砖贡献了多少</p><p>不同生产人员组合的工作能力：<br>$$ A $$ → 每周能生产 100 块砖<br>$$ B $$ → 每周能生产 125 块砖<br>$$ C $$ → 每周能生产 50 块砖<br>$$ A 与 B $$ → 每周能生产 270 块砖<br>$$ A 与 C $$ → 每周能生产 375 块砖<br>$$ B 与 C $$ → 每周能生产 350 块砖<br>$$ A 与 B 与 C $$ → 每周能生产 500 块砖</p><p>把公式涉及到的字母与场景中的数据对应一下，得到表格：</p><table><thead><tr><th>字母</th><th>对应场景</th><th>举例</th></tr></thead><tbody><tr><td>$$ \phi_i(v) $$</td><td>每周需要生产的砖块数</td><td>$$ \phi_i(v) $$ &#x3D; 500</td></tr><tr><td>$$ N $$</td><td>所有生产人员的集合</td><td>$$ N $$ &#x3D; {$$ A $$，$$ B $$，$$ C $$}</td></tr><tr><td>$$ S $$</td><td>剔除部分需要研究边际贡献的生产人员，其他所有人员的集合</td><td>想看 $$ A $$ 每周生产砖块边际贡献，$$ S $$ &#x3D; {$$ B $$，$$ C $$}</td></tr><tr><td>$$ i $$</td><td>部分需要研究边际贡献的生产人员</td><td>想看 $$ A $$ 每周生产砖块边际贡献，$$ i $$ &#x3D; $$ A $$</td></tr><tr><td>$$ v $$</td><td>部分生产人员集合，每周生产的砖块数</td><td>想看 $$ A $$ 每周生产砖块数，$$ v(A) $$ &#x3D; 100</td></tr></tbody></table>]]>
-    </content>
-    <id>https://lemonxbot.github.io/2026/12/25/Shapley%20%E5%80%BC%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95%E6%B5%85%E8%B0%88/</id>
-    <link href="https://lemonxbot.github.io/2026/12/25/Shapley%20%E5%80%BC%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95%E6%B5%85%E8%B0%88/"/>
-    <published>2026-12-25T10:00:00.000Z</published>
-    <summary>
-      <![CDATA[<h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 $$ Shapley $$]]>
-    </summary>
-    <title>Shapley 值计算方法浅谈</title>
-    <updated>2026-12-25T15:22:15.136Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>LemonCat</name>
-    </author>
-    <category term="随笔浅谈" scheme="https://lemonxbot.github.io/categories/%E9%9A%8F%E7%AC%94%E6%B5%85%E8%B0%88/"/>
-    <category term="特征贡献度" scheme="https://lemonxbot.github.io/tags/%E7%89%B9%E5%BE%81%E8%B4%A1%E7%8C%AE%E5%BA%A6/"/>
-    <category term="模型解释" scheme="https://lemonxbot.github.io/tags/%E6%A8%A1%E5%9E%8B%E8%A7%A3%E9%87%8A/"/>
-    <content>
-      <![CDATA[<h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 $$ Shapley $$ 值：这本来是博弈论中一种解决利益在不同参与者中分配问题的方法，后来被用于机器学习模型的可解释性上（模型输出 &#x3D; 利益，不同输入特征 &#x3D; 不同参与者）</p><h2 id="计算公式化简"><a href="#计算公式化简" class="headerlink" title="计算公式化简"></a>计算公式化简</h2><p>$$ Shapley $$ 值的计算公式：<br>$$<br>\phi_i(v) &#x3D; \sum_{S \subseteq N \setminus {i}} \frac{|S|!,(|N| - 1 - |S|)!}{|N|!},\bigl(v(S \cup {i}) - v(S)\bigr)<br>$$<br>老实说，我第一次看到时完全不知道这个公式是什么意思，所以试着先把公式化简了一下</p><p>先提取出 $$\frac{1}{|N|}$$：<br>$$<br>\phi_i(v) &#x3D; \frac{1}{|N|}\sum_{S \subseteq N \setminus {i}}<br>\frac{|S|!,\bigl(|N| - 1 - |S|\bigr)!}{(|N| - 1)!}<br>\bigl(v(S \cup {i}) - v(S)\bigr)<br>$$<br>下一步化简使用了组合数公式：<br>$$<br>C_n^m&#x3D;\frac{n!}{m!,(n-m)!}<br>$$<br>取一下倒数：<br>$$<br>\left(C_n^m\right)^{-1}&#x3D;\frac{1}{C_n^m}&#x3D;\frac{m!,(n-m)!}{n!}<br>$$<br>令 $$ n $$ &#x3D; $$ |N| - 1 $$，$$ m $$ &#x3D; $$ |S|$$，代入：<br>$$<br>\left(C_{|N|-1}^{|S|}\right)^{-1}&#x3D;\frac{1}{C_{|N|-1}^{|S|}} &#x3D; \frac{|S|!,(|N|-1-|S|)!}{(|N|-1)!}<br>$$<br>最终公式：<br>$$<br>\phi_i(v)&#x3D;\frac{1}{|N|}\sum_{S\subseteq N\setminus{i}}<br>\frac{1}{C_{|N|-1}^{|S|}}<br>\bigl(v(S\cup{i})-v(S)\bigr)<br>$$</p><h2 id="场景引入"><a href="#场景引入" class="headerlink" title="场景引入"></a>场景引入</h2><p>是不是还是觉得挺抽象？没事，接下来我会用一个场景和一些数据进行具体说明，不过需要先把化简后的公式拆分成 3 部分以便后续理解：<br>$$<br>\phi_i(v)&#x3D;<br>\textcolor{#90EE90}{\underbrace{\vphantom{\frac{1}{C_{|N|-1}^{|S|}}}\frac{1}{|N|}}<em>{\text{Part3}}}<br>\sum</em>{S\subseteq N\setminus{i}}<br>\textcolor{#FFB6C1}{\underbrace{\vphantom{\frac{1}{C_{|N|-1}^{|S|}}}\frac{1}{C_{|N|-1}^{|S|}}}<em>{\text{Part2}}}<br>\textcolor{#87CEFA}{\underbrace{\vphantom{\frac{1}{C</em>{|N|-1}^{|S|}}}\bigl(v(S\cup{i})-v(S)\bigr)}_{\text{Part1}}}<br>$$</p><p>现在有一个场景：<br>一家生产砖块的工厂，生产团队由 $$ A $$、$$ B $$、$$ C $$ 三个人组成，每周需要生产 500 块砖。需要弄清每个人对每周生产的 500 块砖贡献了多少</p><p>不同生产人员组合的工作能力：<br>$$ A $$ → 每周能生产 100 块砖<br>$$ B $$ → 每周能生产 125 块砖<br>$$ C $$ → 每周能生产 50 块砖<br>$$ A 与 B $$ → 每周能生产 270 块砖<br>$$ A 与 C $$ → 每周能生产 375 块砖<br>$$ B 与 C $$ → 每周能生产 350 块砖<br>$$ A 与 B 与 C $$ → 每周能生产 500 块砖</p><p>把公式涉及到的字母与场景中的数据对应一下，得到表格：</p><table><thead><tr><th>字母</th><th>对应场景</th><th>举例</th></tr></thead><tbody><tr><td>$$ \phi_i(v) $$</td><td>每周需要生产的砖块数</td><td>$$ \phi_i(v) $$ &#x3D; 500</td></tr><tr><td>$$ N $$</td><td>所有生产人员的集合</td><td>$$ N $$ &#x3D; {$$ A $$，$$ B $$，$$ C $$}</td></tr><tr><td>$$ S $$</td><td>剔除部分需要研究边际贡献的生产人员，其他所有人员的集合</td><td>想看 $$ A $$ 每周生产砖块边际贡献，$$ S $$ &#x3D; {$$ B $$，$$ C $$}</td></tr><tr><td>$$ i $$</td><td>部分需要研究边际贡献的生产人员</td><td>想看 $$ A $$ 每周生产砖块边际贡献，$$ i $$ &#x3D; $$ A $$</td></tr><tr><td>$$ v $$</td><td>部分生产人员集合，每周生产的砖块数</td><td>想看 $$ A $$ 每周生产砖块数，$$ v(A) $$ &#x3D; 100</td></tr></tbody></table>]]>
-    </content>
-    <id>https://lemonxbot.github.io/2026/12/25/Shapley%20%E5%80%BC%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95%E6%B5%85%E8%B0%88%20-%20%E5%89%AF%E6%9C%AC/</id>
-    <link href="https://lemonxbot.github.io/2026/12/25/Shapley%20%E5%80%BC%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95%E6%B5%85%E8%B0%88%20-%20%E5%89%AF%E6%9C%AC/"/>
-    <published>2026-12-25T10:00:00.000Z</published>
-    <summary>
-      <![CDATA[<h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 $$ Shapley $$]]>
-    </summary>
-    <title>Shapley 值计算方法浅谈</title>
-    <updated>2026-12-25T15:19:22.005Z</updated>
-  </entry>
+  <updated>2026-12-25T14:30:47.337Z</updated>
   <entry>
     <author>
       <name>LemonCat</name>
