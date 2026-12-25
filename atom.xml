@@ -11,12 +11,12 @@
   <rights>All rights reserved 2026, LemonCat</rights>
   <subtitle>LemonCat</subtitle>
   <title>LemonCat's Blog</title>
-  <updated>2026-12-25T14:30:47.337Z</updated>
+  <updated>2026-12-25T15:59:50.873Z</updated>
   <entry>
     <author>
       <name>LemonCat</name>
     </author>
-    <category term="博客搭建" scheme="https://lemonxbot.github.io/categories/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/"/>
+    <category term="博客" scheme="https://lemonxbot.github.io/categories/%E5%8D%9A%E5%AE%A2/"/>
     <category term="Hexo" scheme="https://lemonxbot.github.io/tags/Hexo/"/>
     <category term="NexT" scheme="https://lemonxbot.github.io/tags/NexT/"/>
     <content>
@@ -29,7 +29,7 @@
       <![CDATA[<h2 id="心路历程"><a href="#心路历程" class="headerlink"]]>
     </summary>
     <title>个人博客搭建极简教程</title>
-    <updated>2026-12-25T14:30:47.337Z</updated>
+    <updated>2026-12-25T15:59:50.873Z</updated>
   </entry>
   <entry>
     <author>
