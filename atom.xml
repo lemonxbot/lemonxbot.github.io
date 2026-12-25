@@ -11,7 +11,7 @@
   <rights>All rights reserved 2026, LemonCat</rights>
   <subtitle>LemonCat</subtitle>
   <title>LemonCat's Blog</title>
-  <updated>2026-12-25T10:01:49.843Z</updated>
+  <updated>2026-12-25T10:02:01.961Z</updated>
   <entry>
     <author>
       <name>LemonCat</name>
@@ -20,16 +20,16 @@
     <category term="特征贡献度" scheme="https://lemonxbot.github.io/tags/%E7%89%B9%E5%BE%81%E8%B4%A1%E7%8C%AE%E5%BA%A6/"/>
     <category term="模型解释" scheme="https://lemonxbot.github.io/tags/%E6%A8%A1%E5%9E%8B%E8%A7%A3%E9%87%8A/"/>
     <content>
-      <![CDATA[<h2 id="S"><a href="#S" class="headerlink" title="S"></a>S</h2>]]>
+      <![CDATA[<h2 id="SHAP-方法"><a href="#SHAP-方法" class="headerlink" title="SHAP 方法"></a>SHAP 方法</h2><p>SHAP 方法</p>]]>
     </content>
     <id>https://lemonxbot.github.io/2026/12/25/%E7%89%B9%E5%BE%81%E8%B4%A1%E7%8C%AE%E5%BA%A6/</id>
     <link href="https://lemonxbot.github.io/2026/12/25/%E7%89%B9%E5%BE%81%E8%B4%A1%E7%8C%AE%E5%BA%A6/"/>
     <published>2026-12-25T10:00:00.000Z</published>
     <summary>
-      <![CDATA[<h2 id="S"><a href="#S" class="headerlink"]]>
+      <![CDATA[<h2 id="SHAP-方法"><a href="#SHAP-方法" class="headerlink" title="SHAP 方法"></a>SHAP 方法</h2><p>SHAP]]>
     </summary>
     <title>特征贡献度计算方法浅谈（撰写中）</title>
-    <updated>2026-12-25T10:01:49.843Z</updated>
+    <updated>2026-12-25T10:02:01.961Z</updated>
   </entry>
   <entry>
     <author>
