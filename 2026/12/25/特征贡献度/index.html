@@ -96,15 +96,15 @@
 
 
 
-<meta name="description" content="心路历程去年3月的时候，一直想着搭建一个自己的博客网站，在B站和网上找了相关的视频和教程，一步步跟着操作，但是总会在一些步骤上卡住很长时间得不到解决，慢慢也就放弃了这件事。近些天因为工作上的事情较少，过去的这个愿望不经意之间露头，便顺着之前自己收藏的一篇文章找到了最初惊艳我的那个博客网站，欣赏着熟悉的界面，心中只剩下一个念头：赶紧开干！ 一开始的想法还停留在过去的老路，进展也还是不顺利。后来转念一">
+<meta name="description" content="S">
 <meta property="og:type" content="article">
 <meta property="og:title" content="特征贡献度计算方法浅谈（撰写中）">
 <meta property="og:url" content="https://lemonxbot.github.io/2026/12/25/%E7%89%B9%E5%BE%81%E8%B4%A1%E7%8C%AE%E5%BA%A6/index.html">
 <meta property="og:site_name" content="LemonCat&#39;s Blog">
-<meta property="og:description" content="心路历程去年3月的时候，一直想着搭建一个自己的博客网站，在B站和网上找了相关的视频和教程，一步步跟着操作，但是总会在一些步骤上卡住很长时间得不到解决，慢慢也就放弃了这件事。近些天因为工作上的事情较少，过去的这个愿望不经意之间露头，便顺着之前自己收藏的一篇文章找到了最初惊艳我的那个博客网站，欣赏着熟悉的界面，心中只剩下一个念头：赶紧开干！ 一开始的想法还停留在过去的老路，进展也还是不顺利。后来转念一">
+<meta property="og:description" content="S">
 <meta property="og:locale">
 <meta property="article:published_time" content="2026-12-25T10:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-25T10:01:30.527Z">
+<meta property="article:modified_time" content="2026-12-25T10:01:49.843Z">
 <meta property="article:author" content="LemonCat">
 <meta property="article:tag" content="模型解释">
 <meta property="article:tag" content="特征贡献度">
@@ -410,36 +410,7 @@
       
 
       
-        <h2 id="心路历程"><a href="#心路历程" class="headerlink" title="心路历程"></a>心路历程</h2><p>去年3月的时候，一直想着搭建一个自己的博客网站，在B站和网上找了相关的视频和教程，一步步跟着操作，但是总会在一些步骤上卡住很长时间得不到解决，慢慢也就放弃了这件事。近些天因为工作上的事情较少，过去的这个愿望不经意之间露头，便顺着之前自己收藏的一篇文章找到了最初惊艳我的那个博客网站，欣赏着熟悉的界面，心中只剩下一个念头：赶紧开干！</p>
-<p>一开始的想法还停留在过去的老路，进展也还是不顺利。后来转念一想，怎么把日常使用频率较高的 DeepSeek Harness 这个帮手都忘了？思路一下子清晰不少。前期准备、提示词编写、功能附加等步骤有条不紊地执行下来，一个博客网站就搭建好了，心中无比畅快，故将重要内容记录如下，待日后供有需之人使用，同时也给自己的生活留下重要一笔：个人博客的第一篇文章</p>
-<h2 id="搭建流程"><a href="#搭建流程" class="headerlink" title="搭建流程"></a>搭建流程</h2><h3 id="1-GitHub-注册与创建仓库"><a href="#1-GitHub-注册与创建仓库" class="headerlink" title="1. GitHub 注册与创建仓库"></a>1. GitHub 注册与创建仓库</h3><ul>
-<li><p>GitHub 官网网址：<a target="_blank" rel="noopener" href="https://github.com/">https://github.com</a></p>
-</li>
-<li><p>注册完成后，点击右上角的+按钮，选择 New repository，创建一个仓库</p>
-<ul>
-<li>仓库格式必须为：&lt;用户名&gt;.github.io</li>
-<li>勾选 Initialize this repository with a README 初始化一个 README.md 文件</li>
-<li>点击 Creat repository 进行创建</li>
-</ul>
-</li>
-</ul>
-<h3 id="2-Node-与-Git-安装"><a href="#2-Node-与-Git-安装" class="headerlink" title="2. Node 与 Git 安装"></a>2. Node 与 Git 安装</h3><ul>
-<li><p>Node 下载网址：<a target="_blank" rel="noopener" href="https://nodejs.org/en/download">https://nodejs.org/en/download</a></p>
-</li>
-<li><p>Git 下载网址：<a target="_blank" rel="noopener" href="https://git-scm.com/download">https://git-scm.com/download</a></p>
-</li>
-</ul>
-<h3 id="3-工具"><a href="#3-工具" class="headerlink" title="3.  工具"></a>3.  工具</h3><ul>
-<li>DeepSeek Harness 下载网址：<a target="_blank" rel="noopener" href="https://www.deepseek.com/harness">https://www.deepseek.com/harness</a></li>
-</ul>
-<h3 id="4-提示词"><a href="#4-提示词" class="headerlink" title="4. 提示词"></a>4. 提示词</h3><p>以下是我的提示词，为了专注写文章，我新增了保存文章修改后，自动发布且更新博客内容的功能</p>
-<p>如果有其他需要自定义的功能或内容板块，都可以随时和 DeepSeek 进行沟通，非常方便</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">帮我搭建一个Hexo框架的，NexT主题（scheme为Muse）的博客网站，要求如下：</span><br><span class="line">1. 参考https://www.arvinzyy.cn/这个博客网址的主题、配色、展示样式、字体及大小，要一模一样（例如阅读全文这个按钮的设计）</span><br><span class="line">2. 我需要把网址改成https://&lt;用户名&gt;.github.io/，网址为任何电脑都能访问的形式，你帮我操作一下：&lt;用户名&gt;.github.io是我在github中创建的一个仓库；同时我已安装Git与Node</span><br><span class="line">3. 最后给我博客网址以及撰写博客文章的地方即可（比如我想写一篇新文章要在哪里编辑，把编辑的地方提供给我，以及撰写好新文章后更新博客网址显示新写文章的方法</span><br><span class="line">4. 网址其他部分的编辑文件及路径分好类发给我，格式为表格，第一列展示网站内容对应页面部分，第二列展示编辑文件及路径；比如网址标题在哪个路径的文件里修改、标题下方的小字备注在哪个路径的文件里修改等等</span><br><span class="line">5. 我每次改动完相关文件后（例如新增文章后），需要自动帮我运行发布脚本的文件，同时采用增量发布（即只上传改动的文件，不要每次都全量上传），例如做一个监听脚本文件来完成这一个功能，并设置成开机自动启动；同时我后续只需要更新文章，其他能变动的网站内容部分都会随着文章的更新而自动更新，不会因为文章变化而自动更新的网站内容部分都不会改动了（不用管就行）</span><br><span class="line">6. 后续大致工作流程</span><br><span class="line">① 我只编辑、新增或删除文章内容</span><br><span class="line">② 保存文章后，后台监听进程会在约 2 秒后自动清理、生成，并执行增量发布</span><br><span class="line">③ 首页、文章页、归档、分类、标签、搜索、RSS、站点地图会自动更新</span><br><span class="line">④ 等待 GitHub Pages 重新构建（约 30–60 秒），再刷新公网页面</span><br></pre></td></tr></table></figure>
-
-
-
-<h2 id="补充"><a href="#补充" class="headerlink" title="补充"></a>补充</h2><p>Hexo 主题网址：<a target="_blank" rel="noopener" href="https://hexo.io/themes">https://hexo.io/themes</a></p>
-
+        <h2 id="S"><a href="#S" class="headerlink" title="S"></a>S</h2>
       
     </div>
     
@@ -626,7 +597,7 @@
             
 
             
-              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BF%83%E8%B7%AF%E5%8E%86%E7%A8%8B"><span class="nav-number">1.</span> <span class="nav-text">心路历程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%90%AD%E5%BB%BA%E6%B5%81%E7%A8%8B"><span class="nav-number">2.</span> <span class="nav-text">搭建流程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-GitHub-%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%88%9B%E5%BB%BA%E4%BB%93%E5%BA%93"><span class="nav-number">2.1.</span> <span class="nav-text">1. GitHub 注册与创建仓库</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-Node-%E4%B8%8E-Git-%E5%AE%89%E8%A3%85"><span class="nav-number">2.2.</span> <span class="nav-text">2. Node 与 Git 安装</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%B7%A5%E5%85%B7"><span class="nav-number">2.3.</span> <span class="nav-text">3.  工具</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="nav-number">2.4.</span> <span class="nav-text">4. 提示词</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A1%A5%E5%85%85"><span class="nav-number">3.</span> <span class="nav-text">补充</span></a></li></ol></div>
+              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#S"><span class="nav-number">1.</span> <span class="nav-text">S</span></a></li></ol></div>
             
 
           </div>
