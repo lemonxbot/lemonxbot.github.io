@@ -11,26 +11,7 @@
   <rights>All rights reserved 2026, LemonCat</rights>
   <subtitle>LemonCat</subtitle>
   <title>LemonCat's Blog</title>
-  <updated>2026-12-25T10:07:54.380Z</updated>
-  <entry>
-    <author>
-      <name>LemonCat</name>
-    </author>
-    <category term="随笔浅谈" scheme="https://lemonxbot.github.io/categories/%E9%9A%8F%E7%AC%94%E6%B5%85%E8%B0%88/"/>
-    <category term="特征贡献度" scheme="https://lemonxbot.github.io/tags/%E7%89%B9%E5%BE%81%E8%B4%A1%E7%8C%AE%E5%BA%A6/"/>
-    <category term="模型解释" scheme="https://lemonxbot.github.io/tags/%E6%A8%A1%E5%9E%8B%E8%A7%A3%E9%87%8A/"/>
-    <content>
-      <![CDATA[<h2 id="SHAP-方法"><a href="#SHAP-方法" class="headerlink" title="SHAP 方法"></a>SHAP 方法</h2><h2 id="LIME-方法"><a href="#LIME-方法" class="headerlink" title="LIME 方法"></a>LIME 方法</h2>]]>
-    </content>
-    <id>https://lemonxbot.github.io/2026/12/25/%E7%89%B9%E5%BE%81%E8%B4%A1%E7%8C%AE%E5%BA%A6%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95%E6%B5%85%E8%B0%88/</id>
-    <link href="https://lemonxbot.github.io/2026/12/25/%E7%89%B9%E5%BE%81%E8%B4%A1%E7%8C%AE%E5%BA%A6%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95%E6%B5%85%E8%B0%88/"/>
-    <published>2026-12-25T10:00:00.000Z</published>
-    <summary>
-      <![CDATA[<h2 id="SHAP-方法"><a href="#SHAP-方法" class="headerlink" title="SHAP 方法"></a>SHAP 方法</h2><h2 id="LIME-方法"><a href="#LIME-方法"]]>
-    </summary>
-    <title>特征贡献度计算方法浅谈（撰写中）</title>
-    <updated>2026-12-25T10:07:54.380Z</updated>
-  </entry>
+  <updated>2026-12-23T14:39:12.001Z</updated>
   <entry>
     <author>
       <name>LemonCat</name>
