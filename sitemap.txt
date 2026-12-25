@@ -6,6 +6,8 @@ https://lemonxbot.github.io/about/index.html
 https://lemonxbot.github.io/categories/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/
 https://lemonxbot.github.io/categories/%E7%89%B9%E5%BE%81%E8%B4%A1%E7%8C%AE%E5%BA%A6/
 https://lemonxbot.github.io/categories/index.html
+https://lemonxbot.github.io/tags/%E6%A8%A1%E5%9E%8B%E8%A7%A3%E9%87%8A/
+https://lemonxbot.github.io/tags/%E7%89%B9%E5%BE%81%E8%B4%A1%E7%8C%AE%E5%BA%A6/
 https://lemonxbot.github.io/tags/Hexo/
 https://lemonxbot.github.io/tags/Markdown/
 https://lemonxbot.github.io/tags/NexT/
