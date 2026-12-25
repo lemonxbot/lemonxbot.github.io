@@ -113,37 +113,101 @@ DeepSeek Harness 下载网址：https://www.deepseek.com/harness
   </entry>
   <entry>
     <title>Shapley 值计算方法浅谈</title>
-    <url>/2026/12/25/Shapley%20%E5%80%BC%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95%E6%B5%85%E8%B0%88/</url>
-    <content><![CDATA[背景最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 Shapley 值：这本来是博弈论中一种解决利益在不同参与者中分配问题的方法，后来被用于机器学习模型的可解释性上
-在机器学习的场景下， 模型输出 &#x3D; 利益，不同输入特征 &#x3D; 不同参与者， Shapley 值计算的就是不同输入特征对模型输出的贡献
-计算公式化简Shapley 值的计算公式如下：$$\phi_i(v) &#x3D; \sum_{S \subseteq N \setminus {i}} \frac{|S|!,(|N| - 1 - |S|)!}{|N|!},\bigl(v(S \cup {i}) - v(S)\bigr)$$老实说，和看到一些算法文章的感觉类似，我第一次完全不知道这个公式是什么意思，S 是啥？N 是啥？v 函数又是个啥？完全没有任何头绪！在花了一些时间研究之后，我有了一些理解
-先把这个公式提取出 1&#x2F; |N| 化简一下：$$\phi_i(v) &#x3D; \frac{1}{|N|}\sum_{S \subseteq N \setminus {i}}\frac{|S|!,\bigl(|N| - 1 - |S|\bigr)!}{(|N| - 1)!}\bigl(v(S \cup {i}) - v(S)\bigr)$$需要注意的是，下一步化简使用了组合数公式：$$C_n^m&#x3D;\frac{n!}{m!,(n-m)!}$$取一下倒数：$$\left(C_n^m\right)^{-1}&#x3D;\frac{1}{C_n^m}&#x3D;\frac{m!,(n-m)!}{n!}$$令 n &#x3D; |N| - 1，m &#x3D; |S|，代入：$$\left(C_{|N|-1}^{|S|}\right)^{-1}&#x3D;\frac{|S|!,(|N|-1-|S|)!}{(|N|-1)!}$$最终公式：$$\phi_i(v)&#x3D;\frac{1}{|N|}\sum_{S\subseteq N\setminus{i}}\left(C_{|N|-1}^{|S|}\right)^{-1}\bigl(v(S\cup{i})-v(S)\bigr)$$公式花间
-先把公式涉及到的字母含义弄明白，这一步是理解一个公式的基础，以下是梳理完的表格：
+    <url>/2026/12/25/Shapley%20%E5%80%BC%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95%E6%B5%85%E8%B0%88%20-%20%E5%89%AF%E6%9C%AC/</url>
+    <content><![CDATA[背景最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 $$ Shapley $$ 值：这本来是博弈论中一种解决利益在不同参与者中分配问题的方法，后来被用于机器学习模型的可解释性上（模型输出 &#x3D; 利益，不同输入特征 &#x3D; 不同参与者）
+计算公式化简$$ Shapley $$ 值的计算公式：$$\phi_i(v) &#x3D; \sum_{S \subseteq N \setminus {i}} \frac{|S|!,(|N| - 1 - |S|)!}{|N|!},\bigl(v(S \cup {i}) - v(S)\bigr)$$老实说，我第一次看到时完全不知道这个公式是什么意思，所以试着先把公式化简了一下
+先提取出 $$\frac{1}{|N|}$$：$$\phi_i(v) &#x3D; \frac{1}{|N|}\sum_{S \subseteq N \setminus {i}}\frac{|S|!,\bigl(|N| - 1 - |S|\bigr)!}{(|N| - 1)!}\bigl(v(S \cup {i}) - v(S)\bigr)$$下一步化简使用了组合数公式：$$C_n^m&#x3D;\frac{n!}{m!,(n-m)!}$$取一下倒数：$$\left(C_n^m\right)^{-1}&#x3D;\frac{1}{C_n^m}&#x3D;\frac{m!,(n-m)!}{n!}$$令 $$ n $$ &#x3D; $$ |N| - 1 $$，$$ m $$ &#x3D; $$ |S|$$，代入：$$\left(C_{|N|-1}^{|S|}\right)^{-1}&#x3D;\frac{1}{C_{|N|-1}^{|S|}} &#x3D; \frac{|S|!,(|N|-1-|S|)!}{(|N|-1)!}$$最终公式：$$\phi_i(v)&#x3D;\frac{1}{|N|}\sum_{S\subseteq N\setminus{i}}\frac{1}{C_{|N|-1}^{|S|}}\bigl(v(S\cup{i})-v(S)\bigr)$$
+场景引入是不是还是觉得挺抽象？没事，接下来我会用一个场景和一些数据进行具体说明，不过需要先把化简后的公式拆分成 3 部分以便后续理解：$$\phi_i(v)&#x3D;\textcolor{#90EE90}{\underbrace{\vphantom{\frac{1}{C_{|N|-1}^{|S|}}}\frac{1}{|N|}}{\text{Part3}}}\sum{S\subseteq N\setminus{i}}\textcolor{#FFB6C1}{\underbrace{\vphantom{\frac{1}{C_{|N|-1}^{|S|}}}\frac{1}{C_{|N|-1}^{|S|}}}{\text{Part2}}}\textcolor{#87CEFA}{\underbrace{\vphantom{\frac{1}{C{|N|-1}^{|S|}}}\bigl(v(S\cup{i})-v(S)\bigr)}_{\text{Part1}}}$$
+现在有一个场景：一家生产砖块的工厂，生产团队由 $$ A $$、$$ B $$、$$ C $$ 三个人组成，每周需要生产 500 块砖。需要弄清每个人对每周生产的 500 块砖贡献了多少
+不同生产人员组合的工作能力：$$ A $$ → 每周能生产 100 块砖$$ B $$ → 每周能生产 125 块砖$$ C $$ → 每周能生产 50 块砖$$ A 与 B $$ → 每周能生产 270 块砖$$ A 与 C $$ → 每周能生产 375 块砖$$ B 与 C $$ → 每周能生产 350 块砖$$ A 与 B 与 C $$ → 每周能生产 500 块砖
+把公式涉及到的字母与场景中的数据对应一下，得到表格：
 
 
 
 字母
-含义
+对应场景
+举例
 
 
 
-N
-所有参与者的集合
+$$ \phi_i(v) $$
+每周需要生产的砖块数
+$$ \phi_i(v) $$ &#x3D; 500
 
 
-S
-剔除研究的参与者的集合
+$$ N $$
+所有生产人员的集合
+$$ N $$ &#x3D; {$$ A $$，$$ B $$，$$ C $$}
 
 
-v
-不同参与者集合的贡献
+$$ S $$
+剔除部分需要研究边际贡献的生产人员，其他所有人员的集合
+想看 $$ A $$ 每周生产砖块边际贡献，$$ S $$ &#x3D; {$$ B $$，$$ C $$}
 
 
-i
-研究的参与者的集合
+$$ i $$
+部分需要研究边际贡献的生产人员
+想看 $$ A $$ 每周生产砖块边际贡献，$$ i $$ &#x3D; $$ A $$
 
 
-是不是还是觉得挺抽象的？没事，接下来我会用一个具体的例子解释一下，不过在这之前
+$$ v $$
+部分生产人员集合，每周生产的砖块数
+想看 $$ A $$ 每周生产砖块数，$$ v(A) $$ &#x3D; 100
+
+
+]]></content>
+      <categories>
+        <category>随笔浅谈</category>
+      </categories>
+      <tags>
+        <tag>特征贡献度</tag>
+        <tag>模型解释</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Shapley 值计算方法浅谈</title>
+    <url>/2026/12/25/Shapley%20%E5%80%BC%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95%E6%B5%85%E8%B0%88/</url>
+    <content><![CDATA[背景最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 $$ Shapley $$ 值：这本来是博弈论中一种解决利益在不同参与者中分配问题的方法，后来被用于机器学习模型的可解释性上（模型输出 &#x3D; 利益，不同输入特征 &#x3D; 不同参与者）
+计算公式化简$$ Shapley $$ 值的计算公式：$$\phi_i(v) &#x3D; \sum_{S \subseteq N \setminus {i}} \frac{|S|!,(|N| - 1 - |S|)!}{|N|!},\bigl(v(S \cup {i}) - v(S)\bigr)$$老实说，我第一次看到时完全不知道这个公式是什么意思，所以试着先把公式化简了一下
+先提取出 $$\frac{1}{|N|}$$：$$\phi_i(v) &#x3D; \frac{1}{|N|}\sum_{S \subseteq N \setminus {i}}\frac{|S|!,\bigl(|N| - 1 - |S|\bigr)!}{(|N| - 1)!}\bigl(v(S \cup {i}) - v(S)\bigr)$$下一步化简使用了组合数公式：$$C_n^m&#x3D;\frac{n!}{m!,(n-m)!}$$取一下倒数：$$\left(C_n^m\right)^{-1}&#x3D;\frac{1}{C_n^m}&#x3D;\frac{m!,(n-m)!}{n!}$$令 $$ n $$ &#x3D; $$ |N| - 1 $$，$$ m $$ &#x3D; $$ |S|$$，代入：$$\left(C_{|N|-1}^{|S|}\right)^{-1}&#x3D;\frac{1}{C_{|N|-1}^{|S|}} &#x3D; \frac{|S|!,(|N|-1-|S|)!}{(|N|-1)!}$$最终公式：$$\phi_i(v)&#x3D;\frac{1}{|N|}\sum_{S\subseteq N\setminus{i}}\frac{1}{C_{|N|-1}^{|S|}}\bigl(v(S\cup{i})-v(S)\bigr)$$
+场景引入是不是还是觉得挺抽象？没事，接下来我会用一个场景和一些数据进行具体说明，不过需要先把化简后的公式拆分成 3 部分以便后续理解：$$\phi_i(v)&#x3D;\textcolor{#90EE90}{\underbrace{\vphantom{\frac{1}{C_{|N|-1}^{|S|}}}\frac{1}{|N|}}{\text{Part3}}}\sum{S\subseteq N\setminus{i}}\textcolor{#FFB6C1}{\underbrace{\vphantom{\frac{1}{C_{|N|-1}^{|S|}}}\frac{1}{C_{|N|-1}^{|S|}}}{\text{Part2}}}\textcolor{#87CEFA}{\underbrace{\vphantom{\frac{1}{C{|N|-1}^{|S|}}}\bigl(v(S\cup{i})-v(S)\bigr)}_{\text{Part1}}}$$
+现在有一个场景：一家生产砖块的工厂，生产团队由 $$ A $$、$$ B $$、$$ C $$ 三个人组成，每周需要生产 500 块砖。需要弄清每个人对每周生产的 500 块砖贡献了多少
+不同生产人员组合的工作能力：$$ A $$ → 每周能生产 100 块砖$$ B $$ → 每周能生产 125 块砖$$ C $$ → 每周能生产 50 块砖$$ A 与 B $$ → 每周能生产 270 块砖$$ A 与 C $$ → 每周能生产 375 块砖$$ B 与 C $$ → 每周能生产 350 块砖$$ A 与 B 与 C $$ → 每周能生产 500 块砖
+把公式涉及到的字母与场景中的数据对应一下，得到表格：
+
+
+
+字母
+对应场景
+举例
+
+
+
+$$ \phi_i(v) $$
+每周需要生产的砖块数
+$$ \phi_i(v) $$ &#x3D; 500
+
+
+$$ N $$
+所有生产人员的集合
+$$ N $$ &#x3D; {$$ A $$，$$ B $$，$$ C $$}
+
+
+$$ S $$
+剔除部分需要研究边际贡献的生产人员，其他所有人员的集合
+想看 $$ A $$ 每周生产砖块边际贡献，$$ S $$ &#x3D; {$$ B $$，$$ C $$}
+
+
+$$ i $$
+部分需要研究边际贡献的生产人员
+想看 $$ A $$ 每周生产砖块边际贡献，$$ i $$ &#x3D; $$ A $$
+
+
+$$ v $$
+部分生产人员集合，每周生产的砖块数
+想看 $$ A $$ 每周生产砖块数，$$ v(A) $$ &#x3D; 100
+
+
 ]]></content>
       <categories>
         <category>随笔浅谈</category>

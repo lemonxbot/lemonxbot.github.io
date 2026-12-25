@@ -96,15 +96,15 @@
 
 
 
-<meta name="description" content="背景最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 Shapley 值：这本来是博弈论中一种解决利益在不同参与者中分配问题的方法，后来被用于机器学习模型的可解释性上 在机器学习的场景下， 模型输出 &#x3D; 利益，不同输入特征 &#x3D; 不同参与者， Shapley 值计算的就是不同输入特征对模型输出的贡献 计算公式化简Shapley 值的计算公式如下：$$\ph">
+<meta name="description" content="背景最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 $$ Shapley $$ 值：这本来是博弈论中一种解决利益在不同参与者中分配问题的方法，后来被用于机器学习模型的可解释性上（模型输出 &#x3D; 利益，不同输入特征 &#x3D; 不同参与者） 计算公式化简$$ Shapley $$ 值的计算公式：$$\phi_i(v) &#x3D; \sum_{S \subsete">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Shapley 值计算方法浅谈">
 <meta property="og:url" content="https://lemonxbot.github.io/2026/12/25/Shapley%20%E5%80%BC%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95%E6%B5%85%E8%B0%88/index.html">
 <meta property="og:site_name" content="LemonCat&#39;s Blog">
-<meta property="og:description" content="背景最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 Shapley 值：这本来是博弈论中一种解决利益在不同参与者中分配问题的方法，后来被用于机器学习模型的可解释性上 在机器学习的场景下， 模型输出 &#x3D; 利益，不同输入特征 &#x3D; 不同参与者， Shapley 值计算的就是不同输入特征对模型输出的贡献 计算公式化简Shapley 值的计算公式如下：$$\ph">
+<meta property="og:description" content="背景最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 $$ Shapley $$ 值：这本来是博弈论中一种解决利益在不同参与者中分配问题的方法，后来被用于机器学习模型的可解释性上（模型输出 &#x3D; 利益，不同输入特征 &#x3D; 不同参与者） 计算公式化简$$ Shapley $$ 值的计算公式：$$\phi_i(v) &#x3D; \sum_{S \subsete">
 <meta property="og:locale">
 <meta property="article:published_time" content="2026-12-25T10:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-25T13:42:02.008Z">
+<meta property="article:modified_time" content="2026-12-25T15:22:15.136Z">
 <meta property="article:author" content="LemonCat">
 <meta property="article:tag" content="模型解释">
 <meta property="article:tag" content="特征贡献度">
@@ -410,36 +410,47 @@
       
 
       
-        <h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 Shapley 值：这本来是博弈论中一种解决利益在不同参与者中分配问题的方法，后来被用于机器学习模型的可解释性上</p>
-<p>在机器学习的场景下， 模型输出 &#x3D; 利益，不同输入特征 &#x3D; 不同参与者， Shapley 值计算的就是不同输入特征对模型输出的贡献</p>
-<h2 id="计算公式化简"><a href="#计算公式化简" class="headerlink" title="计算公式化简"></a>计算公式化简</h2><p>Shapley 值的计算公式如下：<br>$$<br>\phi_i(v) &#x3D; \sum_{S \subseteq N \setminus {i}} \frac{|S|!,(|N| - 1 - |S|)!}{|N|!},\bigl(v(S \cup {i}) - v(S)\bigr)<br>$$<br>老实说，和看到一些算法文章的感觉类似，我第一次完全不知道这个公式是什么意思，S 是啥？N 是啥？v 函数又是个啥？完全没有任何头绪！在花了一些时间研究之后，我有了一些理解</p>
-<p>先把这个公式提取出 1&#x2F; |N| 化简一下：<br>$$<br>\phi_i(v) &#x3D; \frac{1}{|N|}\sum_{S \subseteq N \setminus {i}}<br>\frac{|S|!,\bigl(|N| - 1 - |S|\bigr)!}{(|N| - 1)!}<br>\bigl(v(S \cup {i}) - v(S)\bigr)<br>$$<br>需要注意的是，下一步化简使用了组合数公式：<br>$$<br>C_n^m&#x3D;\frac{n!}{m!,(n-m)!}<br>$$<br>取一下倒数：<br>$$<br>\left(C_n^m\right)^{-1}&#x3D;\frac{1}{C_n^m}&#x3D;\frac{m!,(n-m)!}{n!}<br>$$<br>令 n &#x3D; |N| - 1，m &#x3D; |S|，代入：<br>$$<br>\left(C_{|N|-1}^{|S|}\right)^{-1}&#x3D;\frac{|S|!,(|N|-1-|S|)!}{(|N|-1)!}<br>$$<br>最终公式：<br>$$<br>\phi_i(v)&#x3D;\frac{1}{|N|}\sum_{S\subseteq N\setminus{i}}<br>\left(C_{|N|-1}^{|S|}\right)^{-1}<br>\bigl(v(S\cup{i})-v(S)\bigr)<br>$$<br>公式花间</p>
-<p>先把公式涉及到的字母含义弄明白，这一步是理解一个公式的基础，以下是梳理完的表格：</p>
+        <h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 $$ Shapley $$ 值：这本来是博弈论中一种解决利益在不同参与者中分配问题的方法，后来被用于机器学习模型的可解释性上（模型输出 &#x3D; 利益，不同输入特征 &#x3D; 不同参与者）</p>
+<h2 id="计算公式化简"><a href="#计算公式化简" class="headerlink" title="计算公式化简"></a>计算公式化简</h2><p>$$ Shapley $$ 值的计算公式：<br>$$<br>\phi_i(v) &#x3D; \sum_{S \subseteq N \setminus {i}} \frac{|S|!,(|N| - 1 - |S|)!}{|N|!},\bigl(v(S \cup {i}) - v(S)\bigr)<br>$$<br>老实说，我第一次看到时完全不知道这个公式是什么意思，所以试着先把公式化简了一下</p>
+<p>先提取出 $$\frac{1}{|N|}$$：<br>$$<br>\phi_i(v) &#x3D; \frac{1}{|N|}\sum_{S \subseteq N \setminus {i}}<br>\frac{|S|!,\bigl(|N| - 1 - |S|\bigr)!}{(|N| - 1)!}<br>\bigl(v(S \cup {i}) - v(S)\bigr)<br>$$<br>下一步化简使用了组合数公式：<br>$$<br>C_n^m&#x3D;\frac{n!}{m!,(n-m)!}<br>$$<br>取一下倒数：<br>$$<br>\left(C_n^m\right)^{-1}&#x3D;\frac{1}{C_n^m}&#x3D;\frac{m!,(n-m)!}{n!}<br>$$<br>令 $$ n $$ &#x3D; $$ |N| - 1 $$，$$ m $$ &#x3D; $$ |S|$$，代入：<br>$$<br>\left(C_{|N|-1}^{|S|}\right)^{-1}&#x3D;\frac{1}{C_{|N|-1}^{|S|}} &#x3D; \frac{|S|!,(|N|-1-|S|)!}{(|N|-1)!}<br>$$<br>最终公式：<br>$$<br>\phi_i(v)&#x3D;\frac{1}{|N|}\sum_{S\subseteq N\setminus{i}}<br>\frac{1}{C_{|N|-1}^{|S|}}<br>\bigl(v(S\cup{i})-v(S)\bigr)<br>$$</p>
+<h2 id="场景引入"><a href="#场景引入" class="headerlink" title="场景引入"></a>场景引入</h2><p>是不是还是觉得挺抽象？没事，接下来我会用一个场景和一些数据进行具体说明，不过需要先把化简后的公式拆分成 3 部分以便后续理解：<br>$$<br>\phi_i(v)&#x3D;<br>\textcolor{#90EE90}{\underbrace{\vphantom{\frac{1}{C_{|N|-1}^{|S|}}}\frac{1}{|N|}}<em>{\text{Part3}}}<br>\sum</em>{S\subseteq N\setminus{i}}<br>\textcolor{#FFB6C1}{\underbrace{\vphantom{\frac{1}{C_{|N|-1}^{|S|}}}\frac{1}{C_{|N|-1}^{|S|}}}<em>{\text{Part2}}}<br>\textcolor{#87CEFA}{\underbrace{\vphantom{\frac{1}{C</em>{|N|-1}^{|S|}}}\bigl(v(S\cup{i})-v(S)\bigr)}_{\text{Part1}}}<br>$$</p>
+<p>现在有一个场景：<br>一家生产砖块的工厂，生产团队由 $$ A $$、$$ B $$、$$ C $$ 三个人组成，每周需要生产 500 块砖。需要弄清每个人对每周生产的 500 块砖贡献了多少</p>
+<p>不同生产人员组合的工作能力：<br>$$ A $$ → 每周能生产 100 块砖<br>$$ B $$ → 每周能生产 125 块砖<br>$$ C $$ → 每周能生产 50 块砖<br>$$ A 与 B $$ → 每周能生产 270 块砖<br>$$ A 与 C $$ → 每周能生产 375 块砖<br>$$ B 与 C $$ → 每周能生产 350 块砖<br>$$ A 与 B 与 C $$ → 每周能生产 500 块砖</p>
+<p>把公式涉及到的字母与场景中的数据对应一下，得到表格：</p>
 <table>
 <thead>
 <tr>
 <th>字母</th>
-<th>含义</th>
+<th>对应场景</th>
+<th>举例</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>N</td>
-<td>所有参与者的集合</td>
+<td>$$ \phi_i(v) $$</td>
+<td>每周需要生产的砖块数</td>
+<td>$$ \phi_i(v) $$ &#x3D; 500</td>
 </tr>
 <tr>
-<td>S</td>
-<td>剔除研究的参与者的集合</td>
+<td>$$ N $$</td>
+<td>所有生产人员的集合</td>
+<td>$$ N $$ &#x3D; {$$ A $$，$$ B $$，$$ C $$}</td>
 </tr>
 <tr>
-<td>v</td>
-<td>不同参与者集合的贡献</td>
+<td>$$ S $$</td>
+<td>剔除部分需要研究边际贡献的生产人员，其他所有人员的集合</td>
+<td>想看 $$ A $$ 每周生产砖块边际贡献，$$ S $$ &#x3D; {$$ B $$，$$ C $$}</td>
 </tr>
 <tr>
-<td>i</td>
-<td>研究的参与者的集合</td>
+<td>$$ i $$</td>
+<td>部分需要研究边际贡献的生产人员</td>
+<td>想看 $$ A $$ 每周生产砖块边际贡献，$$ i $$ &#x3D; $$ A $$</td>
+</tr>
+<tr>
+<td>$$ v $$</td>
+<td>部分生产人员集合，每周生产的砖块数</td>
+<td>想看 $$ A $$ 每周生产砖块数，$$ v(A) $$ &#x3D; 100</td>
 </tr>
 </tbody></table>
-<p>是不是还是觉得挺抽象的？没事，接下来我会用一个具体的例子解释一下，不过在这之前</p>
 
       
     </div>
@@ -472,8 +483,8 @@
         <div class="post-nav">
           <div class="post-nav-next post-nav-item">
             
-              <a href="/2026/12/23/%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%9E%81%E7%AE%80%E6%95%99%E7%A8%8B/" rel="next" title="个人博客搭建极简教程">
-                <i class="fa fa-chevron-left"></i> 个人博客搭建极简教程
+              <a href="/2026/12/25/Shapley%20%E5%80%BC%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95%E6%B5%85%E8%B0%88%20-%20%E5%89%AF%E6%9C%AC/" rel="next" title="Shapley 值计算方法浅谈">
+                <i class="fa fa-chevron-left"></i> Shapley 值计算方法浅谈
               </a>
             
           </div>
@@ -557,7 +568,7 @@
           
             <div class="site-state-item site-state-posts">
               <a href="/archives/">
-                <span class="site-state-item-count">3</span>
+                <span class="site-state-item-count">4</span>
                 <span class="site-state-item-name">日志</span>
               </a>
             </div>
@@ -627,7 +638,7 @@
             
 
             
-              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-number">1.</span> <span class="nav-text">背景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AE%A1%E7%AE%97%E5%85%AC%E5%BC%8F%E5%8C%96%E7%AE%80"><span class="nav-number">2.</span> <span class="nav-text">计算公式化简</span></a></li></ol></div>
+              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-number">1.</span> <span class="nav-text">背景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AE%A1%E7%AE%97%E5%85%AC%E5%BC%8F%E5%8C%96%E7%AE%80"><span class="nav-number">2.</span> <span class="nav-text">计算公式化简</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9C%BA%E6%99%AF%E5%BC%95%E5%85%A5"><span class="nav-number">3.</span> <span class="nav-text">场景引入</span></a></li></ol></div>
             
 
           </div>
