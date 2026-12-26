@@ -18,6 +18,15 @@
   </url>
   
   <url>
+    <loc>https://lemonxbot.github.io/2026/12/23/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%9E%81%E7%AE%80%E6%95%99%E7%A8%8B/</loc>
+    
+    <lastmod>2026-12-26</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://lemonxbot.github.io/2026/12/24/%E5%8D%9A%E5%AE%A2%E5%86%99%E4%BD%9C%E6%B5%85%E8%B0%88/</loc>
     
     <lastmod>2026-12-26</lastmod>
@@ -96,7 +105,21 @@
   </url>
   
   <url>
+    <loc>https://lemonxbot.github.io/tags/Hexo/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://lemonxbot.github.io/tags/Markdown/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://lemonxbot.github.io/tags/NexT/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
