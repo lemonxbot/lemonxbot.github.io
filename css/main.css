@@ -429,6 +429,22 @@ td {
 .post-body table th {
   white-space: nowrap;
 }
+.post-body .table-scroll {
+  width: 100%;
+  margin: 20px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.post-body .table-scroll table {
+  margin: 0;
+  width: max-content;
+  min-width: 100%;
+  table-layout: auto;
+}
+.post-body .table-scroll th,
+.post-body .table-scroll td {
+  white-space: nowrap;
+}
 html,
 body {
   height: 100%;
