@@ -423,6 +423,9 @@ th {
 td {
   border-bottom-width: 1px;
 }
+.post-body table {
+  table-layout: auto;
+}
 html,
 body {
   height: 100%;
@@ -563,6 +566,10 @@ pre code {
 }
 .gist table td {
   border: none;
+}
+.post-body .highlight table,
+.post-body .gist table {
+  table-layout: fixed;
 }
 pre .deletion {
   background: #fdd;
