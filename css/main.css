@@ -426,6 +426,9 @@ td {
 .post-body table {
   table-layout: auto;
 }
+.post-body table th {
+  white-space: nowrap;
+}
 html,
 body {
   height: 100%;
