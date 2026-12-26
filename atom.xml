@@ -11,12 +11,12 @@
   <rights>All rights reserved 2026, LemonCat</rights>
   <subtitle>LemonCat</subtitle>
   <title>LemonCat's Blog</title>
-  <updated>2026-12-26T07:22:34.159Z</updated>
+  <updated>2026-12-26T07:26:31.546Z</updated>
   <entry>
     <author>
       <name>LemonCat</name>
     </author>
-    <category term="随笔浅谈" scheme="https://lemonxbot.github.io/categories/%E9%9A%8F%E7%AC%94%E6%B5%85%E8%B0%88/"/>
+    <category term="机器学习" scheme="https://lemonxbot.github.io/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
     <category term="Shapley" scheme="https://lemonxbot.github.io/tags/Shapley/"/>
     <category term="贡献度" scheme="https://lemonxbot.github.io/tags/%E8%B4%A1%E7%8C%AE%E5%BA%A6/"/>
     <category term="模型解释" scheme="https://lemonxbot.github.io/tags/%E6%A8%A1%E5%9E%8B%E8%A7%A3%E9%87%8A/"/>
@@ -30,7 +30,7 @@
       <![CDATA[<h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 Shapley]]>
     </summary>
     <title>Shapley 值计算方法浅谈</title>
-    <updated>2026-12-26T07:22:34.159Z</updated>
+    <updated>2026-12-26T07:26:31.546Z</updated>
   </entry>
   <entry>
     <author>
