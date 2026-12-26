@@ -11,5 +11,4 @@ https://lemonxbot.github.io/tags/%E8%B4%A1%E7%8C%AE%E5%BA%A6/
 https://lemonxbot.github.io/tags/Hexo/
 https://lemonxbot.github.io/tags/Markdown/
 https://lemonxbot.github.io/tags/NexT/
-https://lemonxbot.github.io/tags/Shapley/
 https://lemonxbot.github.io/tags/index.html

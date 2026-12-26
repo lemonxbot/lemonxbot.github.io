@@ -227,7 +227,6 @@ C 分配奖金 &#x3D; 每周 500 块砖数贡献度 * 6000 &#x3D;  530 &#x2F; 3 
         <category>机器学习</category>
       </categories>
       <tags>
-        <tag>Shapley</tag>
         <tag>贡献度</tag>
         <tag>模型解释</tag>
       </tags>
