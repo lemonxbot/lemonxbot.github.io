@@ -104,7 +104,7 @@
 <meta property="og:description" content="背景最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 Shapley 值：这本来是博弈论中一种解决利益在不同参与者中分配问题的方法，后来被用于机器学习模型的可解释性上（模型输出 &#x3D; 利益，不同输入特征 &#x3D; 不同参与者） 公式化简Shapley 值的计算公式：$$ \phi_i(v) &#x3D; \sum_{S \subseteq N \setminus \{i\">
 <meta property="og:locale">
 <meta property="article:published_time" content="2026-12-25T10:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-26T06:48:36.049Z">
+<meta property="article:modified_time" content="2026-12-26T06:58:19.870Z">
 <meta property="article:author" content="LemonCat">
 <meta property="article:tag" content="Shapley">
 <meta property="article:tag" content="模型解释">
@@ -472,15 +472,15 @@ $$</span></p>
 <h2 id="公式拆解"><a href="#公式拆解" class="headerlink" title="公式拆解"></a>公式拆解</h2><p>假如现在要计算生产人员 A 每周生产砖块数的贡献，需要弄明白公式中每个部分的含义：<br><span class="math-display-inline">$$
 \begin{array}{ccccc}
 \phi_i(v)=\kern-8pt
-&amp; \displaystyle\textcolor{#90EE90}{\frac{1}{|N|}}\kern-8pt
-&amp; \displaystyle\sum_{\textcolor{#D8B4FE}{S\subseteq N\setminus\{i\}}}\kern-8pt
-&amp; \displaystyle\textcolor{#FFB6C1}{\frac{1}{C_{|N|-1}^{|S|}}}\kern-8pt
-&amp; \displaystyle\textcolor{#87CEFA}{\bigl(v(S\cup\{i\})-v(S)\bigr)}
+&amp; \displaystyle\textcolor{#6EE86E}{\frac{1}{|N|}}\kern-8pt
+&amp; \displaystyle\sum_{\textcolor{#D86DCD}{S\subseteq N\setminus\{i\}}}\kern-8pt
+&amp; \displaystyle\textcolor{#FF5050}{\frac{1}{C_{|N|-1}^{|S|}}}\kern-8pt
+&amp; \displaystyle\textcolor{#5ABCF8}{\bigl(v(S\cup\{i\})-v(S)\bigr)}
 \\[-5pt]
-&amp; \displaystyle\textcolor{#90EE90}{\underbrace{\smash{\phantom{\frac{1}{|N|}}}}_{\text{Part4}}}\kern-8pt
-&amp; \displaystyle\textcolor{#D8B4FE}{\underbrace{\smash{\phantom{\sum_{\textcolor{#D8B4FE}{S\subseteq N\setminus\{i\}}}}}}_{\text{Part1}}}\kern-8pt
-&amp; \displaystyle\textcolor{#FFB6C1}{\underbrace{\smash{\phantom{\frac{1}{C_{|N|-1}^{|S|}}}}}_{\text{Part2}}}\kern-8pt
-&amp; \displaystyle\textcolor{#87CEFA}{\underbrace{\smash{\phantom{\bigl(v(S\cup\{i\})-v(S)\bigr)}}}_{\text{Part3}}}
+&amp; \displaystyle\textcolor{#6EE86E}{\underbrace{\smash{\phantom{\frac{1}{|N|}}}}_{\text{Part4}}}\kern-8pt
+&amp; \displaystyle\textcolor{#D86DCD}{\underbrace{\smash{\phantom{\sum_{\textcolor{#D8B4FE}{S\subseteq N\setminus\{i\}}}}}}_{\text{Part1}}}\kern-8pt
+&amp; \displaystyle\textcolor{#FF5050}{\underbrace{\smash{\phantom{\frac{1}{C_{|N|-1}^{|S|}}}}}_{\text{Part2}}}\kern-8pt
+&amp; \displaystyle\textcolor{#5ABCF8}{\underbrace{\smash{\phantom{\bigl(v(S\cup\{i\})-v(S)\bigr)}}}_{\text{Part3}}}
 \end{array}
 $$</span></p>
 <p><strong>Part1：这一个部分是把需要研究的生产人员排除在整体集合之外 → 要研究的是 A，剩下的集合就是 {B, C}</strong><br>这个集合的所有子集 → {∅︀}，{B}，{C}，{B, C}</p>
