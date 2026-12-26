@@ -114,7 +114,7 @@ DeepSeek Harness 下载网址：https://www.deepseek.com/harness
   </entry>
   <entry>
     <title>Shapley 值计算方法浅谈</title>
-    <url>/2026/12/25/Shapley%20%E5%80%BC%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95%E6%B5%85%E8%B0%88/</url>
+    <url>/2026/12/26/Shapley%20%E5%80%BC%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95%E6%B5%85%E8%B0%88/</url>
     <content><![CDATA[背景最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 Shapley 值：这本来是博弈论中一种解决利益在不同参与者中分配问题的方法，后来被用于机器学习模型的可解释性上（模型输出 &#x3D; 利益，不同输入特征 &#x3D; 不同参与者）
 公式化简Shapley 值的计算公式：$$
 \phi_i(v) = \sum_{S \subseteq N \setminus \{i\}} \frac{|S|!(|N| - 1 - |S|)!}{|N|!}\bigl(v(S \cup \{i\}) - v(S)\bigr)
