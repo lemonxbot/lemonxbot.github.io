@@ -115,8 +115,24 @@ DeepSeek Harness 下载网址：https://www.deepseek.com/harness
     <title>Shapley 值计算方法浅谈</title>
     <url>/2026/12/25/Shapley%20%E5%80%BC%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95%E6%B5%85%E8%B0%88/</url>
     <content><![CDATA[背景最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 Shapley 值：这本来是博弈论中一种解决利益在不同参与者中分配问题的方法，后来被用于机器学习模型的可解释性上（模型输出 &#x3D; 利益，不同输入特征 &#x3D; 不同参与者）
-公式化简Shapley 值的计算公式：$$\phi_i(v) &#x3D; \sum_{S \subseteq N \setminus {i}} \frac{|S|!,(|N| - 1 - |S|)!}{|N|!}\bigl(v(S \cup {i}) - v(S)\bigr)$$老实说，我第一次看到时完全不知道这个公式是什么意思，所以试着先把公式化简了一下
-先提取出 1 &#x2F; |N|：$$\phi_i(v) &#x3D; \frac{1}{|N|}\sum_{S \subseteq N \setminus {i}}\frac{|S|!\bigl(|N| - 1 - |S|\bigr)!}{(|N| - 1)!}\bigl(v(S \cup {i}) - v(S)\bigr)$$下一步化简使用了组合数公式：$$C_n^m&#x3D;\frac{n!}{m!(n-m)!}$$取一下倒数：$$\left(C_n^m\right)^{-1}&#x3D;\frac{1}{C_n^m}&#x3D;\frac{m!(n-m)!}{n!}$$令 n &#x3D; |N| - 1，m &#x3D; |S|，代入：$$\left(C_{|N|-1}^{|S|}\right)^{-1}&#x3D;\frac{1}{C_{|N|-1}^{|S|}} &#x3D; \frac{|S|!(|N|-1-|S|)!}{(|N|-1)!}$$最终公式：$$\phi_i(v)&#x3D;\frac{1}{|N|}\sum_{S\subseteq N\setminus{i}}\frac{1}{C_{|N|-1}^{|S|}}\bigl(v(S\cup{i})-v(S)\bigr)$$
+公式化简Shapley 值的计算公式：$$
+\phi_i(v) = \sum_{S \subseteq N \setminus \{i\}} \frac{|S|!\,(|N| - 1 - |S|)!}{|N|!}\bigl(v(S \cup \{i\}) - v(S)\bigr)
+$$老实说，我第一次看到时完全不知道这个公式是什么意思，所以试着先把公式化简了一下
+先提取出 1 &#x2F; |N|：$$
+\phi_i(v) = \frac{1}{|N|}\sum_{S \subseteq N \setminus \{i\}}
+\frac{|S|!\bigl(|N| - 1 - |S|\bigr)!}{(|N| - 1)!}
+\bigl(v(S \cup \{i\}) - v(S)\bigr)
+$$下一步化简使用了组合数公式：$$
+C_n^m=\frac{n!}{m!(n-m)!}
+$$取一下倒数：$$
+\left(C_n^m\right)^{-1}=\frac{1}{C_n^m}=\frac{m!(n-m)!}{n!}
+$$令 n &#x3D; |N| - 1，m &#x3D; |S|，代入：$$
+\left(C_{|N|-1}^{|S|}\right)^{-1}=\frac{1}{C_{|N|-1}^{|S|}} = \frac{|S|!(|N|-1-|S|)!}{(|N|-1)!}
+$$最终公式：$$
+\phi_i(v)=\frac{1}{|N|}\sum_{S\subseteq N\setminus\{i\}}
+\frac{1}{C_{|N|-1}^{|S|}}
+\bigl(v(S\cup\{i\})-v(S)\bigr)
+$$
 场景引入是不是还是觉得挺抽象？没事，接下来我会用一个场景和一些数据进行具体说明
 假设一个场景：一家生产砖块的工厂，生产团队由 A、B、C  三个人组成，每周需要生产 500 块砖，现在工厂运转良好，能发一笔 6000 元奖金。为了公平分配，需要弄清每个人对每周生产的 500 块砖贡献了多少
 不同生产人员组合的工作能力：A → 每周能生产 100 块砖B → 每周能生产 125 块砖C → 每周能生产 50 块砖A 与 B → 每周能生产 270 块砖A 与 C → 每周能生产 375 块砖B 与 C → 每周能生产 350 块砖A 与 B 与 C → 每周能生产 500 块砖
@@ -155,7 +171,20 @@ v
 想看 A 每周生产砖块数，v(A) &#x3D; 100
 
 
-公式拆解假如现在要计算生产人员 A 每周生产砖块数的贡献，需要弄明白公式中每个部分的含义：$$\begin{array}{ccccc}\phi_i(v)&#x3D;\kern-8pt&amp; \displaystyle\textcolor{#90EE90}{\frac{1}{|N|}}\kern-8pt&amp; \displaystyle\sum_{\textcolor{#D8B4FE}{S\subseteq N\setminus{i}}}\kern-8pt&amp; \displaystyle\textcolor{#FFB6C1}{\frac{1}{C_{|N|-1}^{|S|}}}\kern-8pt&amp; \displaystyle\textcolor{#87CEFA}{\bigl(v(S\cup{i})-v(S)\bigr)}\[-5pt]&amp; \displaystyle\textcolor{#90EE90}{\underbrace{\smash{\phantom{\frac{1}{|N|}}}}{\text{Part4}}}\kern-8pt&amp; \displaystyle\textcolor{#D8B4FE}{\underbrace{\smash{\phantom{\sum{\textcolor{#D8B4FE}{S\subseteq N\setminus{i}}}}}}{\text{Part1}}}\kern-8pt&amp; \displaystyle\textcolor{#FFB6C1}{\underbrace{\smash{\phantom{\frac{1}{C{|N|-1}^{|S|}}}}}{\text{Part2}}}\kern-8pt&amp; \displaystyle\textcolor{#87CEFA}{\underbrace{\smash{\phantom{\bigl(v(S\cup{i})-v(S)\bigr)}}}{\text{Part3}}}\end{array}$$
+公式拆解假如现在要计算生产人员 A 每周生产砖块数的贡献，需要弄明白公式中每个部分的含义：$$
+\begin{array}{ccccc}
+\phi_i(v)=\kern-8pt
+&amp; \displaystyle\textcolor{#90EE90}{\frac{1}{|N|}}\kern-8pt
+&amp; \displaystyle\sum_{\textcolor{#D8B4FE}{S\subseteq N\setminus\{i\}}}\kern-8pt
+&amp; \displaystyle\textcolor{#FFB6C1}{\frac{1}{C_{|N|-1}^{|S|}}}\kern-8pt
+&amp; \displaystyle\textcolor{#87CEFA}{\bigl(v(S\cup\{i\})-v(S)\bigr)}
+\\[-5pt]
+&amp; \displaystyle\textcolor{#90EE90}{\underbrace{\smash{\phantom{\frac{1}{|N|}}}}_{\text{Part4}}}\kern-8pt
+&amp; \displaystyle\textcolor{#D8B4FE}{\underbrace{\smash{\phantom{\sum_{\textcolor{#D8B4FE}{S\subseteq N\setminus\{i\}}}}}}_{\text{Part1}}}\kern-8pt
+&amp; \displaystyle\textcolor{#FFB6C1}{\underbrace{\smash{\phantom{\frac{1}{C_{|N|-1}^{|S|}}}}}_{\text{Part2}}}\kern-8pt
+&amp; \displaystyle\textcolor{#87CEFA}{\underbrace{\smash{\phantom{\bigl(v(S\cup\{i\})-v(S)\bigr)}}}_{\text{Part3}}}
+\end{array}
+$$
 Part1：这一个部分是把需要研究的生产人员排除在整体集合之外 → 要研究的是 A，剩下的集合就是 {B, C}这个集合的所有子集 → {∅︀}，{B}，{C}，{B, C}
 Part2：这一个部分是根据不同大小的子集数量分配不同权重
 
@@ -170,15 +199,37 @@ A 对 B 的边际贡献 &#x3D; v(B, A) - v(B)  &#x3D; 270 - 125 &#x3D; 145
 A 对 C 的边际贡献 &#x3D; v(C, A) - v(C) &#x3D; 375 - 50 &#x3D; 325
 A 对 BC 的边际贡献 &#x3D; v(BC, A) - v(BC) &#x3D; 500 - 350 &#x3D; 150
 
-结合一下 Part2 与 Part3：$$\begin{array}{ccc}&amp; \frac{1}{2}\Delta v_{B, A} &amp; \1\Delta v_{\emptyset, A} &amp; &amp; 1\Delta v_{BC, A} \&amp; \frac{1}{2}\Delta v_{C, A} &amp;\end{array}$$
+结合一下 Part2 与 Part3：$$
+\begin{array}{ccc}
+&amp; \frac{1}{2}\Delta v_{B, A} &amp; \\
+1\Delta v_{\emptyset, A} &amp; &amp; 1\Delta v_{BC, A} \\
+&amp; \frac{1}{2}\Delta v_{C, A} &amp;
+\end{array}
+$$
 Part4：为不同大小的子集组分配等额权重
 
 v(∅︀, A) → 子集组大小为 1
 v(B, A) 与 v(C, A) → 子集组大小都为 2
 v(BC, A) → 子集组大小为 3
-一共有 3 个不同大小的子集组 → 分配的等额权重 &#x3D;  1&#x2F;3$$\phi_A(v)&#x3D;\frac{1}{3}\sum\left(\begin{array}{ccc}&amp; \frac{1}{2}\Delta v_{B, A} &amp; \1\Delta v_{\emptyset, A} &amp; &amp; 1\Delta v_{BC, A} \&amp; \frac{1}{2}\Delta v_{C, A} &amp;\end{array}\right)$$
+一共有 3 个不同大小的子集组 → 分配的等额权重 &#x3D;  1&#x2F;3$$
+\phi_A(v)=\frac{1}{3}\sum\left(
+\begin{array}{ccc}
+&amp; \frac{1}{2}\Delta v_{B, A} &amp; \\
+1\Delta v_{\emptyset, A} &amp; &amp; 1\Delta v_{BC, A} \\
+&amp; \frac{1}{2}\Delta v_{C, A} &amp;
+\end{array}
+\right)$$
 
-将以上内容汇总：$$\phi_A(v) &#x3D; \frac{1}{3} * [1 * v(A) + \frac{1}{2} * (v(B, A) - v(B)) + \frac{1}{2} * (v(C, A) - v(C)) + 1 * (v(BC, A) - v(BC))]$$把数据代入：$$\phi_A(v) &#x3D; \frac{1}{3} * (100 + \frac{1}{2} * 145 + \frac{1}{2} * 325 + 1 * 150) &#x3D; \frac{485}{3}$$同理：$$\phi_B(v) &#x3D; \frac{1}{3} * (125 + \frac{1}{2} * 170 + \frac{1}{2} * 300 + 1 * 125) &#x3D; \frac{485}{3}$$$$\phi_C(v) &#x3D; \frac{1}{3} * (50 + \frac{1}{2} * 275 + \frac{1}{2} * 225 + 1 * 230) &#x3D; \frac{530}{3}$$
+
+将以上内容汇总：$$
+\phi_A(v) = \frac{1}{3} * [1 * v(A) + \frac{1}{2} * (v(B, A) - v(B)) + \frac{1}{2} * (v(C, A) - v(C)) + 1 * (v(BC, A) - v(BC))]
+$$把数据代入：$$
+\phi_A(v) = \frac{1}{3} * (100 + \frac{1}{2} * 145 + \frac{1}{2} * 325 + 1 * 150) = \frac{485}{3}
+$$同理：$$
+\phi_B(v) = \frac{1}{3} * (125 + \frac{1}{2} * 170 + \frac{1}{2} * 300 + 1 * 125) = \frac{485}{3}
+$$$$
+\phi_C(v) = \frac{1}{3} * (50 + \frac{1}{2} * 275 + \frac{1}{2} * 225 + 1 * 230) = \frac{530}{3}
+$$
 最后计算一下奖金的分配：
 A 分配奖金 &#x3D; 每周 500 块砖数贡献度 * 6000 &#x3D;  485 &#x2F; 3 &#x2F;  500 * 6000 &#x3D; 1940 元
 B 分配奖金 &#x3D; 每周 500 块砖数贡献度 * 6000 &#x3D;  485 &#x2F; 3 &#x2F;  500 * 6000 &#x3D; 1940 元
