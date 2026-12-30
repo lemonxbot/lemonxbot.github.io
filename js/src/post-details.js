@@ -120,9 +120,19 @@ $(document).ready(function () {
 
   // TOC item animation navigate & prevent #item selector in adress bar.
   $('.post-toc a').on('click', function (e) {
+    var rawHref = this.getAttribute('href');
+    var decodedHref = rawHref;
+    try {
+      decodedHref = decodeURIComponent(rawHref);
+    } catch (error) {
+      // Keep the raw value when the fragment is not valid percent-encoding.
+    }
+    var $target = $(NexT.utils.escapeSelector(decodedHref));
+    if (!$target.length) {
+      return;
+    }
     e.preventDefault();
-    var targetSelector = NexT.utils.escapeSelector(this.getAttribute('href'));
-    var offset = $(targetSelector).offset().top;
+    var offset = $target.offset().top;
 
     hasVelocity ?
       html.velocity('stop').velocity('scroll', {
