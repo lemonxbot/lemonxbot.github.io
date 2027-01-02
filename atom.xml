@@ -11,7 +11,7 @@
   <rights>All rights reserved 2027, LemonCat</rights>
   <subtitle>LemonCat</subtitle>
   <title>LemonCat's Blog</title>
-  <updated>2026-12-26T10:15:08.747Z</updated>
+  <updated>2027-01-02T03:59:43.123Z</updated>
   <entry>
     <author>
       <name>LemonCat</name>
@@ -28,8 +28,8 @@
     <summary>
       <![CDATA[<h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>最近碰到一个需要计算模型特征贡献度的问题，在网上搜寻了一些资料，了解到了 Shapley]]>
     </summary>
-    <title>Shapley 值计算方法浅谈</title>
-    <updated>2026-12-26T10:15:08.747Z</updated>
+    <title>Shapley 值计算方法</title>
+    <updated>2027-01-02T03:59:43.123Z</updated>
   </entry>
   <entry>
     <author>
